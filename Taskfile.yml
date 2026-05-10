@@ -1,0 +1,56 @@
+version: '3'
+
+tasks:
+  backend:
+    desc: Run FastAPI backend
+    cmds:
+      - .venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+
+  frontend:
+    desc: Run frontend dev server
+    cmds:
+      - npm run dev -- --port 5173
+
+  storybook:
+    desc: Run Storybook
+    cmds:
+      - npm run storybook
+
+  test-backend:
+    desc: Run backend pytest tests with Allure results
+    cmds:
+      - .venv/bin/python -m pytest backend/tests -q --alluredir=allure-results
+
+  test-e2e:
+    desc: Run Playwright e2e tests
+    cmds:
+      - npm run test:e2e
+
+  test-mock:
+    desc: Run mocked Playwright tests
+    cmds:
+      - npm run test:mock
+
+  test-pact:
+    desc: Run Pact consumer and provider checks
+    cmds:
+      - npm run test:pact
+      - .venv/bin/python -m pytest backend/tests/test_pact_provider.py -q --alluredir=allure-results
+
+  test:
+    desc: Run all automated tests
+    cmds:
+      - task test-backend
+      - task test-e2e
+      - task test-mock
+      - task test-pact
+
+  allure-generate:
+    desc: Generate Allure report
+    cmds:
+      - npx allure generate allure-results --clean -o allure-report
+
+  allure-serve:
+    desc: Serve Allure report
+    cmds:
+      - npx allure serve allure-results

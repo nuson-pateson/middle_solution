@@ -1,0 +1,154 @@
+:root {
+  color: #1d2433;
+  background: #f4f7fb;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #3b6f6a;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.estimate-form,
+.state-panel {
+  background: #ffffff;
+  border: 1px solid #d9e1ec;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgb(29 36 51 / 10%);
+  padding: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid #aebbd0;
+  border-radius: 6px;
+  padding: 12px;
+  color: #1d2433;
+  background: #ffffff;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-errors {
+  display: grid;
+  min-height: 20px;
+  gap: 4px;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.primary-button {
+  margin-top: 24px;
+  width: 100%;
+  padding: 14px 18px;
+  color: #ffffff;
+  background: #246bfe;
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  background: #7899d8;
+}
+
+.secondary-button {
+  margin-top: 24px;
+  padding: 12px 16px;
+  color: #1d2433;
+  background: #e6edf7;
+}
+
+.state-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.state-panel h1 {
+  font-size: 42px;
+}
+
+.error-panel {
+  border-color: #f1b8b2;
+  background: #fff7f6;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 24px, 920px);
+    padding: 28px 0;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .estimate-form,
+  .state-panel {
+    padding: 20px;
+  }
+}
