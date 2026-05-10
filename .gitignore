@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+dist/
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+tsconfig.tsbuildinfo
